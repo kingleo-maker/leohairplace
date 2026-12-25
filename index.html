@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Hair Place - Bone Straight Wigs</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#222}
+header{position:sticky;top:0;background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px #0001;z-index:10}
+.logo{font-size:26px;font-weight:900}.logo span{color:#d63384}
+.cart{background:#d63384;color:#fff;border:0;padding:11px 18px;border-radius:25px;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(#fff0f6,#fff)}
+.hero h1{font-size:42px}.hero h1 span{color:#d63384}
+.hero p{opacity:.7;margin:12px 0 22px}
+.hero a{background:#111;color:#fff;padding:13px 25px;border-radius:25px;text-decoration:none;font-weight:700}
+.tools{padding:25px 5%;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tools input{padding:13px 18px;border:1px solid #ddd;border-radius:25px;width:min(350px,90%)}
+.filter{padding:12px 18px;border:1px solid #d63384;background:#fff;color:#d63384;border-radius:25px;cursor:pointer;font-weight:700}
+.filter.active{background:#d63384;color:#fff}
+.grid{padding:10px 5% 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{border:1px solid #f1d6e2;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 5px 20px #0001}
+.card img{width:100%;height:290px;object-fit:cover}
+.info{padding:16px}.info h3{font-size:17px;margin-bottom:7px}
+.info p{font-size:14px;opacity:.65;line-height:1.5}
+.price{font-size:20px;font-weight:900;color:#d63384;margin:12px 0}
+.add{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+.services{padding:45px 5%;background:#fff0f6;text-align:center}
+.services h2{margin-bottom:20px}
+.service{display:inline-block;background:#fff;padding:20px;margin:8px;border-radius:15px;width:220px}
+footer{background:#111;color:#fff;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 Leo <span>Hair Place</span></div>
+<button class="cart" onclick="checkout()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div style="text-align: center; padding-top: 20px;">
+    <img src="logo.png" alt="Leo Hair Place Logo" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%;">
+  </div>
+  <h1>Luxury Bone Straight <span>Wigs</span> </h1>
+<p>Premium quality • Silky straight • Different lengths and colours • Salon services available</p>
+<a href="#shop">Shop Wigs</a>
+</section>
+
+<div class="tools">
+<input id="search" placeholder="🔍 Search wig, colour, length..." oninput="showProducts()">
+<button class="filter active" onclick="setFilter('all',this)">All</button>
+<button class="filter" onclick="setFilter('short',this)">10&quot;-16&quot;</button>
+<button class="filter" onclick="setFilter('medium',this)">18&quot;-24&quot;</button>
+<button class="filter" onclick="setFilter('long',this)">26&quot;-40&quot;</button>
+</div>
+
+<section class="grid" id="shop"></section>
+
+<section class="services">
+<h2>~~ Salon Services ~~</h2>
+<div class="service"><h3>Wig Installation</h3><p>Frontal melting and styling</p></div>
+<div class="service"><h3>Wig Revamp</h3><p>Washing, treatment and straightening</p></div>
+<div class="service"><h3>Hair Styling</h3><p>Silk press, curls and braiding</p></div>
+</section>
+
+<div style="
+text-align: centrr; padding: 30px 20px; max-width: 700px; margin: auto;">
+<h2>About Leo Hair Place</h2>
+<br>
+<p>Welcome to Leo Hair Place. Based in Lagos, Nigeria we sell quality hair in short, medium and long lenths, with beautiful colours to match your style.</p>
+<p>Our goal is to make you look confident and beautiful without stress. We deliver within Lagos and nationwide.</p>
+<a href="https://wa.me/2349068412031" style="display: inline-block; background: #e91e63; color: white; padding: 12px 22px; border-radius: 25px; text-decoration: none; font-weight: bold;">Chat US on Whatsapp</a>
+</div>
+
+
+<footer>
+  <h2> Leo Hair Place</h2><p style="color:#aaa;margin:10px 0">Tel: +2349068412031 Email: kingdaleo.dev@gmail.com</p><p style="font-size:13px;color:#888">© 2026 Leo Hair Place. Beauty • Quality • Confidence.</p>
+</footer>
+
+
+<script>
+const images=[
+"https://www.ossileehairza.com/cdn/shop/files/vietnam_hair_sdd_bob_5x5_glueless_wig.png?v=1782460133&width=900",
+"https://i.etsystatic.com/41409135/r/il/420ff8/5370728212/il_1588xN.5370728212_rm74.jpg",
+"https://helenehair.com/wp-content/uploads/2025/09/81KZtKLZ6vL._SL1500_.jpg",
+"https://tbghair.ca/cdn/shop/files/IMG_8498_1880x.jpg?v=1714329904",
+"https://hannyshair.com/cdn/shop/files/Straight_buss_down_wig.png?v=1788748512&width=900",
+"https://remorehair.us/cdn/shop/collections/e281ffa8f0caef9e81f017e2cb25c521.png?v=1782566180",
+"https://beautyelements.us/cdn/shop/files/ChatGPTImageAug17_2025_01_12_03PM.png?v=1755454377&width=900",
+"https://blovohair.com/cdn/shop/files/f2359546-290e-489a-9a19-e1aafe93e8f9_788d38bc-0465-43f7-b6db-45ed074829e3.png?v=1783391109&width=900",
+"https://soulladywigs.com/cdn/shop/files/Soul-lady-99j-dark-burgundy-wig-long-straight-human-hair-5x5-hd-lace-wigs-for-black-women-front-show_1200x1200.jpg?v=1753965874",
+"https://ima.beautyforever.com/ol/media/20260129/e95be50d2731d1f8792e649835d64ccf.png?im=Resize,width=780,height=1040"
+];
+
+const colours=["Natural Black","Jet Black","Chocolate Brown","Honey Brown","Burgundy","Blonde","Piano Colour","Ginger"];
+const products=[];
+for(let i=0;i<50;i++){
+  const length=10+(i%16)*2;
+  const colour=colours[i%colours.length];
+  products.push({
+    id:i+1,
+    name:colour+" Bone Straight "+length+'"' ,
+    length:length,
+    colour:colour,
+    price:45000+(length*4500)+(i%5)*5000,
+    img:length<=16 ? images[i%3] : length<=24 ? images[3+(i%3)] : images[3+(i%7)]
+  });
+}
+let currentFilter="all";
+ let cart=[];
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll(".filter").forEach(function(b){b.classList.remove("active");});
+  btn.classList.add("active");
+  showProducts();
+}
+
+function showProducts(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const list=products.filter(function(p){
+    const matchSearch=(p.name+" "+p.colour+" "+p.length).toLowerCase().includes(q);
+ let matchFilter=false;
+if(currentFilter==="all"){matchFilter=true;}
+if(currentFilter==="short"){if(p.length<=16){matchFilter=true;}}
+if(currentFilter==="medium"){if(p.length>=18){if(p.length<=24){matchFilter=true;}}}
+if(currentFilter==="long"){if(p.length>=26){matchFilter=true;}}
+if(matchSearch){if(matchFilter){return true;}}
+return false;
+});
+  
+  let html="";
+  list.forEach(function(p){
+    html+='<div class="card">';
+    html+='<img src="'+p.img+'" alt="'+p.name+'">';
+    html+='<div class="info">';
+    html+='<h3>'+p.name+'</h3>';
+    html+='<p>100% human hair<br>Length: '+p.length+' inches<br>Colour: '+p.colour+'</p>';
+    html+='<div class="price">₦'+p.price.toLocaleString()+'</div>';
+    html+='<button class="add" onclick="addCart('+p.id+')">Add to Cart 🛒</button>';
+    html+='</div></div>';
+  });
+  document.getElementById("shop").innerHTML=html;
+
+}
+
+function addCart(id){
+  cart.push(products.find(p=>p.id===id));
+  document.getElementById("count").textContent=cart.length;
+  alert("Added to cart ✨");
+}
+function checkout(){
+  if(cart.length===0){alert("Your cart is empty");return;}
+  const total=cart.reduce((s,p)=>s+p.price,0);
+  const text="Hello Leo Hair Place, I want to order:%0A"+
+    cart.map(p=>"- "+p.name+" ₦"+p.price.toLocaleString()).join("%0A")+
+    "%0ATotal: ₦"+total.toLocaleString();
+  window.open("https://wa.me/23489068412031?text="+text,"_blank");
+}
+showProducts();
+</script>
+</body>
+</html>
+
